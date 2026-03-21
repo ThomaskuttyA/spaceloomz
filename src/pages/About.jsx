@@ -44,10 +44,11 @@ const About = () => {
             className="w-full lg:w-1/2"
           >
             <div className="relative aspect-square max-w-md mx-auto overflow-hidden rounded-sm border border-white/10 p-2 bg-charcoal/30">
-              <div className="w-full h-full bg-charcoal flex items-center justify-center text-white/20 select-none">
-                {/* User can add their own image here */}
-                [Founder Photo Placeholder]
-              </div>
+              <img
+                src="/assets/founder.jpg"
+                alt="Founder of SPAZELOOMZ"
+                className="w-full h-full object-cover"
+              />
             </div>
           </motion.div>
 
@@ -111,7 +112,7 @@ const About = () => {
           <div className="w-full lg:w-1/2 space-y-12 mt-12 lg:mt-0">
             <div className="relative aspect-[16/9] overflow-hidden mb-12 border border-white/10 group">
               <img
-                src="/assets/noir_eternel.png"
+                src="/assets/about2.jpg"
                 alt="Signature Collection"
                 className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-60"
               />

@@ -1,38 +1,11 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronDown, MessageCircle, Filter } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
+import ProductCard from '../components/ProductCard';
+import { products as allProducts } from '../data/products';
 
 const Unisex = () => {
-  const products = [
-    {
-      id: 1,
-      name: 'Amethyst Crown',
-      collection: 'THE ROYAL COLLECTION',
-      price: '$450',
-      image: '/assets/amethyst_crown.png',
-    },
-    {
-      id: 2,
-      name: 'Blanc Sacré',
-      collection: 'THE PURE COLLECTION',
-      price: '$340',
-      image: '/assets/blanc_sacre.png',
-    },
-    {
-      id: 3,
-      name: 'Noir Éternel',
-      collection: 'THE DARK COLLECTION',
-      price: '$320',
-      image: '/assets/noir_eternel.png',
-    },
-    {
-      id: 4,
-      name: 'Velvet Amber',
-      collection: 'THE AMBER COLLECTION',
-      price: '$410',
-      image: '/assets/velvet_amber.png',
-    },
-  ];
+  const products = allProducts.filter(p => p.category.includes('Unisex'));
 
   return (
     <div className="pt-32 min-h-screen bg-black text-white">
@@ -139,28 +112,7 @@ const Unisex = () => {
           <div className="flex-1">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 xl:gap-16">
               {products.map((product, idx) => (
-                <motion.div
-                  key={product.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.1 }}
-                  className="group cursor-pointer"
-                >
-                  <div className="relative aspect-[3/4] overflow-hidden bg-charcoal/30 mb-8 border border-white/5">
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500"></div>
-                  </div>
-                  <div className="space-y-3">
-                    <p className="text-[10px] uppercase tracking-[0.4em] text-white/30 font-medium">{product.collection}</p>
-                    <h3 className="text-2xl font-serif text-white/90 group-hover:text-white transition-colors">{product.name}</h3>
-                    <p className="text-gold-500 text-sm font-medium tracking-[0.2em]">{product.price}</p>
-                  </div>
-                </motion.div>
+                <ProductCard key={product.id} product={product} index={idx} />
               ))}
             </div>
           </div>

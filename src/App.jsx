@@ -8,6 +8,8 @@ import Women from './pages/Women';
 import Unisex from './pages/Unisex';
 import Footer from './components/Footer';
 
+import ProductDetail from './pages/ProductDetail';
+
 const App = () => {
   useEffect(() => {
     // Smooth scroll behavior
@@ -25,6 +27,7 @@ const App = () => {
             <Route path="/men" element={<Men />} />
             <Route path="/women" element={<Women />} />
             <Route path="/unisex" element={<Unisex />} />
+            <Route path="/product/:productId" element={<ProductDetail />} />
             {/* Fallback to Home */}
             <Route path="*" element={<Home />} />
           </Routes>
